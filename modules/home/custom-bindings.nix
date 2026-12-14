@@ -1,9 +1,10 @@
 inputs: {
-  flake.homeManagerModules = {
+  flake.homeModules = {
     gnomeCustomKeybindings =
       {
         config,
         lib,
+        pkgs,
         ...
       }:
       let
@@ -25,22 +26,18 @@ inputs: {
           my.gnome.shortcuts.items = {
             terminal = {
               name = lib.mkDefault "Terminal";
-              command = lib.mkDefault "gnome-terminal";
+              command = lib.mkDefault "${pkgs.gnome-terminal}/bin/gnome-terminal";
               binding = lib.mkDefault "<Control><Alt>t";
             };
             browser = {
               name = lib.mkDefault "Browser";
-              command = lib.mkDefault "xdg-open https://";
+              command = lib.mkDefault "${pkgs.xdg-utils}/bin/xdg-open https://";
               binding = lib.mkDefault "<Super>b";
             };
           };
           dconf.enable = true;
           dconf.settings = inputs.self.lib.mkSettings (builtins.attrValues enabledShortcuts);
-          # home.packages = with pkgs; [
-          #   dconf
-          # ];
         };
-
       };
     default = inputs.self.homeManagerModules.gnomeCustomKeybindings;
   };

@@ -19,7 +19,7 @@
         mkSettings = inputs.self.lib.mkSettings;
       };
       gnomeCustomKeybindings = import ../../tests/test-gnomeCustomKeybindings.nix {
-        gnomeCustomKeybindings = inputs.self.homeManagerModules.gnomeCustomKeybindings;
+        gnomeCustomKeybindings = inputs.self.homeModules.gnomeCustomKeybindings;
         inherit pkgs;
       };
     };
