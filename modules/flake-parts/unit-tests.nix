@@ -30,6 +30,12 @@
         gnomeCustomKeybindings = inputs.self.homeModules.gnomeCustomKeybindings;
         inherit pkgs;
       };
+      gnomeCustomKeybindingsThreeEnabled =
+        import ../../tests/test-gnomeCustomKeybindingsThreeEnabled.nix
+          {
+            gnomeCustomKeybindings = inputs.self.homeModules.gnomeCustomKeybindings;
+            inherit pkgs;
+          };
     };
   };
 }
