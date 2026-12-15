@@ -13,7 +13,7 @@ let
       lib.listToAttrs (
         (lib.imap0 (index: customKeybinding: {
           name = mkPath index;
-          value = customKeybinding;
+          value = { inherit (customKeybinding) command name binding; };
         }) listOfCustomKeybindings)
         ++ [
           {

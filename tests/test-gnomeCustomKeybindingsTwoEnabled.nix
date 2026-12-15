@@ -39,13 +39,11 @@ in
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1" = {
         binding = "<Control><Alt>t";
         command = "${pkgs.gnome-terminal}/bin/gnome-terminal";
-        enable = true;
         name = "Terminal";
       };
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
         binding = "<Super>d";
         command = "${pkgs.gnome-control-center}/bin/gnome-control-center display";
-        enable = true;
         name = "Display settings";
       };
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings" = [
