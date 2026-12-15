@@ -16,7 +16,7 @@ let
         my.gnome.shortcuts.enable = true;
         my.gnome.shortcuts.items = { };
         my.gnome.shortcuts.items.terminal.enable = false;
-        my.gnome.shortcuts.items.browser.enable = false;
+        my.gnome.shortcuts.items.displaySettings.enable = false;
       }
     ];
   };

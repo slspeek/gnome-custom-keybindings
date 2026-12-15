@@ -29,10 +29,10 @@ inputs: {
               command = lib.mkDefault "${pkgs.gnome-terminal}/bin/gnome-terminal";
               binding = lib.mkDefault "<Control><Alt>t";
             };
-            browser = {
-              name = lib.mkDefault "Browser";
-              command = lib.mkDefault "${pkgs.xdg-utils}/bin/xdg-open https://";
-              binding = lib.mkDefault "<Super>b";
+            displaySettings = {
+              name = lib.mkDefault "Display settings";
+              command = lib.mkDefault "${pkgs.gnome-control-center}/bin/gnome-control-center display";
+              binding = lib.mkDefault "<Super>d";
             };
           };
           dconf.enable = true;

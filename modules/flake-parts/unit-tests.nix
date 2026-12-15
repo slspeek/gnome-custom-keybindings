@@ -18,7 +18,15 @@
       mkSettings = import ../../tests/test-mkSettings.nix {
         mkSettings = inputs.self.lib.mkSettings;
       };
-      gnomeCustomKeybindings = import ../../tests/test-gnomeCustomKeybindings.nix {
+      gnomeCustomKeybindingsNoneEnabled = import ../../tests/test-gnomeCustomKeybindingsNoneEnabled.nix {
+        gnomeCustomKeybindings = inputs.self.homeModules.gnomeCustomKeybindings;
+        inherit pkgs;
+      };
+      gnomeCustomKeybindingsOneEnabled = import ../../tests/test-gnomeCustomKeybindingsOneEnabled.nix {
+        gnomeCustomKeybindings = inputs.self.homeModules.gnomeCustomKeybindings;
+        inherit pkgs;
+      };
+      gnomeCustomKeybindingsTwoEnabled = import ../../tests/test-gnomeCustomKeybindingsTwoEnabled.nix {
         gnomeCustomKeybindings = inputs.self.homeModules.gnomeCustomKeybindings;
         inherit pkgs;
       };
